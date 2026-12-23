@@ -12,7 +12,9 @@ function getClient() {
   // The integration's URL carries extra query params (sslmode, supa=...) that postgres.js would
   // forward to the server as startup parameters; drop them and set TLS explicitly instead.
   const url = raw ? raw.split('?')[0] : undefined;
-  client = url ? postgres(url, { prepare: false, max: 3, idle_timeout: 20, ssl: 'require' }) : null;
+  // max_pipeline: 1 = never send a second query on a connection before the first one is answered.
+  // Pages that run more parallel queries than `max` otherwise hang behind Supabase's pooler.
+  client = url ? postgres(url, { prepare: false, max: 3, max_pipeline: 1, idle_timeout: 20, ssl: 'require' }) : null;
   return client;
 }
 
