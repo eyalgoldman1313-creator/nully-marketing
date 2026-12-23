@@ -8,7 +8,10 @@ let client: ReturnType<typeof postgres> | null | undefined;
 
 function getClient() {
   if (client !== undefined) return client;
-  const url = process.env.POSTGRES_URL ?? process.env.DATABASE_URL;
+  const raw = process.env.POSTGRES_URL ?? process.env.DATABASE_URL;
+  // The integration's URL carries extra query params (sslmode, supa=...) that postgres.js would
+  // forward to the server as startup parameters; drop them and set TLS explicitly instead.
+  const url = raw ? raw.split('?')[0] : undefined;
   client = url ? postgres(url, { prepare: false, max: 3, idle_timeout: 20, ssl: 'require' }) : null;
   return client;
 }
