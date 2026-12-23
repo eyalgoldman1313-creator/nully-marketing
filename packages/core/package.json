@@ -1,0 +1,14 @@
+{
+  "name": "@nully/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./db": "./src/db.ts",
+    "./auth": "./src/auth.ts",
+    "./ui": "./src/ui.tsx",
+    "./labels": "./src/labels.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "peerDependencies": { "next": "*", "react": "*", "postgres": "*" }
+}

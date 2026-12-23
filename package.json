@@ -1,0 +1,10 @@
+{
+  "name": "nully-marketing",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "build:mis": "npm run build -w apps/mis",
+    "build:dss": "npm run build -w apps/dss"
+  },
+  "engines": { "node": ">=22" }
+}
